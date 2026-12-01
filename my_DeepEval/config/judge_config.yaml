@@ -1,0 +1,20 @@
+judge_model:
+  # 评委模型：DeepSeek-R1 reasoner（打分用），base_url 不要末尾反斜杠
+  provider: deepseek
+  name: deepseek-reasoner
+  api_key: "sk-464043a27a1040278f0cf34477b0e121"
+  base_url: "https://api.deepseek.com"
+  temperature: 0.0
+
+s0_config:
+  enable_fact_check: false
+  fact_check_as_warning: true
+  pass_threshold: 6.0
+  # v3 规则阈值（配合 S0RuleFilter v3 纯规则过滤器）
+  min_answer_chars: 20
+  # max_len 放宽到 30000，仅做"几十万字乱码"的绝对兜底
+  max_answer_chars: 30000
+  copy_question_substr_ratio_threshold: 0.70
+  repeat_sentence_times_threshold: 3
+  # v3: 字符集重叠率算法已彻底从 S0RuleFilter 代码删除，这里置 1.0 作为占位
+  copy_question_ratio_threshold: 1.0

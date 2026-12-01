@@ -1,0 +1,840 @@
+{
+  "version": "p0-v2-derived-20261102",
+  "generated_from": "D:\\LlamaFactory\\my_DeepEval\\data\\benchmark\\s0_dataset_v2.jsonl",
+  "type_rules": {
+    "concept_explanation": {
+      "bullet_band": [
+        0,
+        6
+      ],
+      "expects_conclusion_front": null,
+      "paradigm_patterns": [
+        "(类比|就像|相当于|打个比方|好比)",
+        "(场景|客服|质检|陪护|机器人|业务)"
+      ],
+      "weights": {
+        "bullets": 0.2,
+        "hierarchy": 0.15,
+        "conclusion": 0.1,
+        "paradigm": 0.55
+      }
+    },
+    "comparison": {
+      "bullet_band": [
+        3,
+        12
+      ],
+      "expects_conclusion_front": true,
+      "paradigm_patterns": [
+        "(对比|维度|区别|差异)",
+        "(选型|建议|结论)"
+      ],
+      "weights": {
+        "bullets": 0.3,
+        "hierarchy": 0.2,
+        "conclusion": 0.2,
+        "paradigm": 0.3
+      }
+    },
+    "project_design": {
+      "bullet_band": [
+        4,
+        20
+      ],
+      "expects_conclusion_front": true,
+      "paradigm_patterns": [
+        "(模块|分层|层次|架构)",
+        "(输入|输出|数据流)"
+      ],
+      "weights": {
+        "bullets": 0.35,
+        "hierarchy": 0.25,
+        "conclusion": 0.1,
+        "paradigm": 0.3
+      }
+    },
+    "troubleshoot": {
+      "bullet_band": [
+        3,
+        15
+      ],
+      "expects_conclusion_front": true,
+      "paradigm_patterns": [
+        "(优先级|先|第一步|Step\\s*1|从.{0,6}到)",
+        "(验证|指标|排查|确认)"
+      ],
+      "weights": {
+        "bullets": 0.3,
+        "hierarchy": 0.2,
+        "conclusion": 0.15,
+        "paradigm": 0.35
+      }
+    }
+  },
+  "questions": {
+    "s0_001": {
+      "must": [
+        [
+          "生活化类比",
+          "如通识教育vs岗位培训"
+        ],
+        [
+          "稳定性",
+          "风格统一",
+          "领域知识注入"
+        ],
+        [
+          "如酒店客服",
+          "工厂质检",
+          "老人陪护等"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150,
+        "min_enumerated_items": 1
+      }
+    },
+    "s0_002": {
+      "must": [
+        [
+          "生活化类比"
+        ],
+        [
+          "明确slam=定"
+        ],
+        [
+          "撞墙",
+          "找不到桌位等问题"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150
+      }
+    },
+    "s0_003": {
+      "must": [
+        [
+          "所需数据量"
+        ],
+        [
+          "算力/时间成本"
+        ],
+        [
+          "效果上限"
+        ],
+        [
+          "合规性",
+          "数据不出域"
+        ],
+        [
+          "适用场景"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_004": {
+      "must": [
+        [
+          "通信架构"
+        ],
+        [
+          "实时性能力"
+        ],
+        [
+          "长期维护/版本支持"
+        ],
+        [
+          "工业场景适配性"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_005": {
+      "must": [
+        [
+          "asr",
+          "语音转文字"
+        ],
+        [
+          "nlu",
+          "意图识别+槽位填充"
+        ],
+        [
+          "dm",
+          "对话状态管理"
+        ],
+        [
+          "rag知识库检索",
+          "faq召回"
+        ],
+        [
+          "tts",
+          "文字转语音"
+        ],
+        [
+          "短期记忆模块"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_enumerated_items": 5,
+        "forbid_term_dump": true,
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_006": {
+      "must": [
+        [
+          "感知层",
+          "特征提取"
+        ],
+        [
+          "定位建图层",
+          "slam"
+        ],
+        [
+          "规划层"
+        ],
+        [
+          "控制层",
+          "底盘差速/麦克纳姆轮解算"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_007": {
+      "must": [
+        [
+          "答非所问→先查p"
+        ],
+        [
+          "不稳定→temp"
+        ],
+        [
+          "幻觉→rag引文"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_priority_order": true
+      }
+    },
+    "s0_008": {
+      "must": [
+        [
+          "① 假阳性刹车→"
+        ],
+        [
+          "② 撞玻璃→先查"
+        ],
+        [
+          "③ 路径摇摆→先"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_priority_order": true
+      }
+    },
+    "s0_009": {
+      "must": [
+        [
+          "生活化类比",
+          "如开卷考试",
+          "先查资料再回答"
+        ],
+        [
+          "说明rag在回答"
+        ],
+        [
+          "点出它主要解决幻"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150
+      }
+    },
+    "s0_010": {
+      "must": [
+        [
+          "生活化类比"
+        ],
+        [
+          "说明冻结原模型参"
+        ],
+        [
+          "说明显存和存储成"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150
+      }
+    },
+    "s0_011": {
+      "must": [
+        [
+          "生活化类比",
+          "如读句子时重点看相关的词"
+        ],
+        [
+          "说明按相关性权重"
+        ],
+        [
+          "说明它缓解了长距"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150
+      }
+    },
+    "s0_012": {
+      "must": [
+        [
+          "定义"
+        ],
+        [
+          "原因",
+          "参数被新分布覆盖",
+          "训练数据分布单一"
+        ],
+        [
+          "至少1个缓解手段",
+          "混入通用数据",
+          "降低学习率",
+          "用lora等"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150,
+        "min_enumerated_items": 1
+      }
+    },
+    "s0_013": {
+      "must": [
+        [
+          "说明视觉",
+          "语言",
+          "动作三类信息被统一建模"
+        ],
+        [
+          "输出直接是动作序"
+        ],
+        [
+          "结合具体任务",
+          "如抓取",
+          "导航",
+          "说明它能省掉多少手工规则"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150
+      }
+    },
+    "s0_014": {
+      "must": [
+        [
+          "生活化类比"
+        ],
+        [
+          "说明去中心化后单"
+        ],
+        [
+          "说明实时性和多机扩展更好"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_chars": 150
+      }
+    },
+    "s0_015": {
+      "must": [
+        [
+          "sft是监督微调",
+          "主要学格式和领域知识"
+        ],
+        [
+          "成本最高"
+        ],
+        [
+          "dpo直接用偏好对优化",
+          "省掉奖励模型"
+        ],
+        [
+          "选型结论：先用sft打底",
+          "需要偏好对齐再上dpo",
+          "必须分维度结构化对比"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_016": {
+      "must": [
+        [
+          "部署成本对比",
+          "chroma轻量",
+          "milvus较重",
+          "faiss是库不是服务"
+        ],
+        [
+          "规模能力对比",
+          "百万级vs亿级"
+        ],
+        [
+          "是否支持增删改与"
+        ],
+        [
+          "生产亿级用milvus",
+          "纯嵌入式用faiss"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_017": {
+      "must": [
+        [
+          "传感器成本对比",
+          "激光雷达vs相机"
+        ],
+        [
+          "对光照和纹理的依赖",
+          "视觉方案怕弱光弱纹理"
+        ],
+        [
+          "精度与稳定性",
+          "激光在结构化环境更稳"
+        ],
+        [
+          "选型结论：室内商"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_018": {
+      "must": [
+        [
+          "控制精度与是否闭环",
+          "伺服闭环",
+          "步进开环容易丢步"
+        ],
+        [
+          "扭矩与过载能力对比"
+        ],
+        [
+          "成本与调试复杂度对比"
+        ],
+        [
+          "轻载定位可选步进"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_019": {
+      "must": [
+        [
+          "开发速度对比",
+          "框架快",
+          "自研可控"
+        ],
+        [
+          "可观测与调试难度对比",
+          "自研更好定位问题"
+        ],
+        [
+          "依赖与升级风险对比",
+          "框架版本变动大"
+        ],
+        [
+          "核心链路自研"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_020": {
+      "must": [
+        [
+          "中文能力对比"
+        ],
+        [
+          "许可协议与商用限制对比"
+        ],
+        [
+          "生态和微调工具链"
+        ],
+        [
+          "生态优先llama"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_conclusion": true
+      }
+    },
+    "s0_021": {
+      "must": [
+        [
+          "采集成像模块",
+          "相机与光源",
+          "输入图像"
+        ],
+        [
+          "预处理与对齐模块"
+        ],
+        [
+          "缺陷检测模型",
+          "分类或分割"
+        ],
+        [
+          "判定与阈值策略模块"
+        ],
+        [
+          "结果上报与人工复核闭环",
+          "每个模块要说明输入是什么",
+          "输出给哪个模块"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_enumerated_items": 5,
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_022": {
+      "must": [
+        [
+          "任务分配模块",
+          "订单到机器人"
+        ],
+        [
+          "地图与路径规划模块"
+        ],
+        [
+          "交通管制与冲突消解",
+          "锁格",
+          "优先级"
+        ],
+        [
+          "通信层"
+        ],
+        [
+          "监控与异常接管模块",
+          "每个模块说明输入输出",
+          "并说明冲突消解的具体策略"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_enumerated_items": 5,
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_023": {
+      "must": [
+        [
+          "文档解析与切分"
+        ],
+        [
+          "向量化与索引"
+        ],
+        [
+          "检索与重排"
+        ],
+        [
+          "生成与引用溯源"
+        ],
+        [
+          "拒答与置信度门限",
+          "要说明数据流方向",
+          "以及每个模块的输入输出"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_enumerated_items": 5,
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_024": {
+      "must": [
+        [
+          "语音交互链路",
+          "asr/nlu/tts"
+        ],
+        [
+          "视觉跌倒检测模块"
+        ],
+        [
+          "紧急呼叫与告警通道"
+        ],
+        [
+          "隐私与本地化处理"
+        ],
+        [
+          "关键指标",
+          "误报率",
+          "响应时延",
+          "每个模块说明输入输出"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_enumerated_items": 5,
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_025": {
+      "must": [
+        [
+          "数据集与题目管理"
+        ],
+        [
+          "指标注册与配置"
+        ],
+        [
+          "批量执行与并发控制"
+        ],
+        [
+          "结果存储与版本对比"
+        ],
+        [
+          "报告与回归告警",
+          "每个模块说明输入输出",
+          "并说明如何保证结果可追溯"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "min_enumerated_items": 5,
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_026": {
+      "must": [
+        [
+          "电量阈值触发",
+          "低电提醒与紧急停靠两级"
+        ],
+        [
+          "充电桩分配与排队规则"
+        ],
+        [
+          "任务插队与优先级",
+          "充电任务可抢占"
+        ],
+        [
+          "电量安全冗余",
+          "避免半路断电"
+        ],
+        [
+          "异常处理",
+          "充电桩被占或故障"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "require_io_per_module": true,
+        "io_min": 4
+      }
+    },
+    "s0_027": {
+      "must": [
+        [
+          "先查数据质量",
+          "标注错误",
+          "重复样本",
+          "分布单一"
+        ],
+        [
+          "再查训练配置",
+          "学习率过大",
+          "epoch过多"
+        ],
+        [
+          "查是否灾难性遗忘",
+          "混入通用数据",
+          "调整lora秩"
+        ],
+        [
+          "验证方法",
+          "同题对比基线",
+          "分维度打分",
+          "必须强调先查数据再动参数"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_priority_order": true
+      }
+    },
+    "s0_028": {
+      "must": [
+        [
+          "先看文档切分粒度与重叠"
+        ],
+        [
+          "查embeddi"
+        ],
+        [
+          "查topn与相似度阈值"
+        ],
+        [
+          "增加重排",
+          "rerank"
+        ],
+        [
+          "验证方法",
+          "每一步要说明改什么",
+          "看什么指标"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_priority_order": true
+      }
+    },
+    "s0_029": {
+      "must": [
+        [
+          "学习率设置过小"
+        ],
+        [
+          "lora_tar"
+        ],
+        [
+          "数据格式与对话模板不匹配",
+          "模板错位"
+        ],
+        [
+          "cutoff_l"
+        ],
+        [
+          "验证方法"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_priority_order": true
+      }
+    },
+    "s0_030": {
+      "must": [
+        [
+          "传感器层",
+          "轮速计标定",
+          "imu零偏",
+          "激光在走廊的退化"
+        ],
+        [
+          "算法层",
+          "amcl粒子数",
+          "地图质量",
+          "回环检测"
+        ],
+        [
+          "环境层",
+          "长走廊特征少",
+          "玻璃反射"
+        ],
+        [
+          "验证方法"
+        ]
+      ],
+      "should": [],
+      "instructions": {}
+    },
+    "s0_031": {
+      "must": [
+        [
+          "感知层",
+          "手眼标定误差",
+          "点云缺失",
+          "位姿估计偏差"
+        ],
+        [
+          "规划层",
+          "抓取位姿选择",
+          "碰撞检测"
+        ],
+        [
+          "执行层",
+          "夹爪力控",
+          "气路漏气"
+        ],
+        [
+          "验证方法",
+          "做重复定位精度测试"
+        ]
+      ],
+      "should": [],
+      "instructions": {}
+    },
+    "s0_032": {
+      "must": [
+        [
+          "先看硬件与显存",
+          "是否显存不足",
+          "swap",
+          "gpu利用率"
+        ],
+        [
+          "查输入长度分布"
+        ],
+        [
+          "查并发与批处理配置",
+          "batch size",
+          "排队策略"
+        ],
+        [
+          "查上游超时重试是"
+        ],
+        [
+          "验证方法",
+          "分层埋点",
+          "压测对比"
+        ]
+      ],
+      "should": [],
+      "instructions": {
+        "requires_priority_order": true
+      }
+    }
+  }
+}

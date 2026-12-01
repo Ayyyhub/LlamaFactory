@@ -1,0 +1,114 @@
+{
+  "version": "p0-v1",
+  "type_rules": {
+    "concept_explanation": {
+      "bullet_band": [0, 6],
+      "expects_conclusion_front": null,
+      "paradigm_patterns": ["(类比|就像|相当于|打个比方|好比)", "(场景|客服|质检|陪护|机器人|业务)"],
+      "weights": {"bullets": 0.2, "hierarchy": 0.15, "conclusion": 0.1, "paradigm": 0.55}
+    },
+    "comparison": {
+      "bullet_band": [3, 12],
+      "expects_conclusion_front": true,
+      "paradigm_patterns": ["(对比|维度|区别|差异)", "(选型|建议|结论)"],
+      "weights": {"bullets": 0.3, "hierarchy": 0.2, "conclusion": 0.2, "paradigm": 0.3}
+    },
+    "project_design": {
+      "bullet_band": [4, 20],
+      "expects_conclusion_front": true,
+      "paradigm_patterns": ["(模块|分层|层次|架构)", "(输入|输出|数据流)"],
+      "weights": {"bullets": 0.35, "hierarchy": 0.25, "conclusion": 0.1, "paradigm": 0.3}
+    },
+    "troubleshoot": {
+      "bullet_band": [3, 15],
+      "expects_conclusion_front": true,
+      "paradigm_patterns": ["(优先级|先|第一步|Step\\s*1|从.{0,6}到)", "(验证|指标|排查|确认)"],
+      "weights": {"bullets": 0.3, "hierarchy": 0.2, "conclusion": 0.15, "paradigm": 0.35}
+    }
+  },
+  "questions": {
+    "s0_001": {
+      "must": [
+        ["类比", "就像", "相当于", "打个比方", "好比"],
+        ["prompt", "提示词", "rag", "稳定性", "风格", "领域知识"],
+        ["客服", "质检", "陪护", "工业", "机器人", "场景"]
+      ],
+      "should": [["数据", "样本"]],
+      "instructions": {"min_chars": 150, "at_least_examples": 1}
+    },
+    "s0_002": {
+      "must": [
+        ["类比", "就像", "好比", "相当于", "盲人"],
+        ["定位"],
+        ["建图", "地图"],
+        ["送餐", "迷路", "撞墙", "桌位"]
+      ],
+      "should": [["实时", "同时"]],
+      "instructions": {"min_chars": 150}
+    },
+    "s0_003": {
+      "must": [
+        ["数据量", "样本", "数据规模"],
+        ["算力", "成本", "时间", "显存"],
+        ["效果", "上限", "性能"],
+        ["合规", "不出域", "私有化", "安全"],
+        ["场景", "选型", "适用"]
+      ],
+      "should": [["lora"], ["rag"], ["决策树", "建议", "结论"]],
+      "instructions": {"min_enumerated_items": 4, "requires_conclusion": true}
+    },
+    "s0_004": {
+      "must": [
+        ["通信", "dds", "master", "中心化", "去中心"],
+        ["实时", "延迟"],
+        ["维护", "版本", "长期支持", "生态"],
+        ["工业", "量产", "稳定", "可靠"]
+      ],
+      "should": [["结论", "建议", "选型"]],
+      "instructions": {"min_enumerated_items": 4, "requires_conclusion": true}
+    },
+    "s0_005": {
+      "must": [
+        ["asr", "语音识别", "语音转文字"],
+        ["nlu", "意图", "槽位"],
+        ["对话管理", "dm", "状态"],
+        ["rag", "知识库", "faq", "检索"],
+        ["tts", "语音合成", "文字转语音"],
+        ["记忆", "姓名"]
+      ],
+      "should": [["输入"], ["输出"]],
+      "instructions": {"min_enumerated_items": 5, "require_io_per_module": true, "io_min": 5}
+    },
+    "s0_006": {
+      "must": [
+        ["感知", "传感器", "lidar", "激光雷达", "相机"],
+        ["slam", "定位", "建图"],
+        ["规划", "a\\*", "dwa", "teb", "代价地图"],
+        ["控制", "底盘", "差速", "麦克纳姆"]
+      ],
+      "should": [["数据流", "输入", "输出"]],
+      "instructions": {"min_enumerated_items": 4, "require_io_per_module": true, "io_min": 4}
+    },
+    "s0_007": {
+      "must": [
+        ["答非所问"],
+        ["prompt", "提示词", "模板"],
+        ["rag", "检索", "召回", "重排"],
+        ["温度", "temperature", "采样"],
+        ["幻觉", "编造", "溯源", "拒答", "引文"]
+      ],
+      "should": [["优先级", "先"], ["验证", "指标"]],
+      "instructions": {"min_enumerated_items": 3, "requires_priority_order": true}
+    },
+    "s0_008": {
+      "must": [
+        ["传感器", "lidar", "激光雷达", "灰尘", "污点"],
+        ["代价地图", "膨胀", "障碍物", "过滤"],
+        ["玻璃", "透明", "超声", "深度相机"],
+        ["定位", "漂移", "amcl", "粒子"]
+      ],
+      "should": [["分层", "层"], ["成本", "先易后难", "优先级"]],
+      "instructions": {"min_enumerated_items": 3, "requires_priority_order": true}
+    }
+  }
+}

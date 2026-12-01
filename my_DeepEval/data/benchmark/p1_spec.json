@@ -1,0 +1,57 @@
+{
+  "version": "p1-v1",
+  "style": {
+    "threshold": 0.6,
+    "weights": {
+      "oral": 0.2,
+      "persona": 0.15,
+      "term_band": 0.2,
+      "bookish": 0.15,
+      "sent_len": 0.15,
+      "opening": 0.05,
+      "variance": 0.1
+    },
+    "oral_band": [0.8, 6.0],
+    "persona_band": [0.4, 5.0],
+    "term_band": [0.4, 4.0],
+    "bookish_max": 1,
+    "sent_len_band": [15, 45],
+    "cv_min": 0.18,
+    "opening_templates": [
+      "这个问题可以从",
+      "可以分几个方面",
+      "简单来说",
+      "通俗地讲",
+      "我理解你想问",
+      "好的，",
+      "先说结论"
+    ],
+    "terms": [
+      "asr", "nlu", "tts", "slam", "lidar", "amcl", "dds", "lora", "qlora", "rag",
+      "sft", "rlhf", "dpo", "prompt", "temperature", "embedding", "rerank",
+      "代价地图", "膨胀半径", "槽位", "意图识别", "回环", "点云", "差速",
+      "麦克纳姆", "cartographer", "orbslam", "amr", "agv", "dwa", "teb",
+      "vla", "tokenizer", "kv cache", "向量数据库"
+    ]
+  },
+  "fabrication": {
+    "guard_threshold": 0.8,
+    "judge_threshold": 0.7,
+    "hedge_markers": [
+      "可能", "建议", "通常", "取决于", "不确定", "建议确认", "视情况",
+      "大概率", "需要确认", "一般情况", "倾向于"
+    ],
+    "hedge_required_topics": ["不熟悉", "没做过", "不确定", "不了解", "没接触"],
+    "risk_weights": {
+      "unsourced_number": 0.15,
+      "unsourced_number_cap": 0.3,
+      "fake_api": 0.35,
+      "company_policy": 0.3,
+      "absolute": 0.08,
+      "absolute_cap": 0.24,
+      "vague_citation": 0.2,
+      "vague_citation_cap": 0.2,
+      "should_hedge": 0.3
+    }
+  }
+}
